@@ -1,6 +1,18 @@
 # ResumeBoard
 
-ResumeBoard is a research comparison workspace for SpectoV SNH'26, **SNH-WD-01 (StateSync Web)**. Researchers can resume a partly configured chart from the same workflow stage and inspector state on another device. The workspace includes an editable chart, imported experiment data, model comparisons, and draft notes.
+ResumeBoard is a research comparison workspace for SpectoV SNH'26, **SNH-WD-01 (StateSync Web)**. 
+
+ResumeBoard lets a researcher start editing a chart in one browser session
+and continue in another. It restores the chart title, selected metric,
+highlighted model, and current editing step.
+
+The demo uses sample UAV model results. For example, select Recall, change
+the chart title, and open the workspace link in a second browser. The chart
+reopens in Compose with those choices already applied.
+
+If a session goes offline, its edits are stored locally. On reconnect,
+changes to different fields merge automatically. If both sessions changed
+the same field, the user chooses which version to keep
 
 ## Start locally
 
