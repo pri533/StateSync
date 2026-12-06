@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResumeBoard · Research workspace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="ResumeBoard home"><span class="mark" aria-hidden="true">▥</span>ResumeBoard</a>
+    <div class="top-actions"><span id="status" role="status" class="status"></span><button id="share" hidden>Device links</button></div>
+  </header>
+  <section id="landing" class="landing">
+    <div class="eyebrow">Research workspace</div>
+    <h1>Pick up where<br>you left off.</h1>
+    <p>Build experiment comparisons, keep working offline, and resume the same draft on another device.</p>
+    <button class="primary" id="create">Create workspace <span aria-hidden="true">↗</span></button>
+    <p id="landingError" role="alert"></p>
+  </section>
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar">
+      <div class="eyebrow">Workspace</div>
+      <p class="project">Experiment comparison</p>
+      <nav aria-label="Editor steps">
+        <button data-stage="Data"><span>Data</span></button>
+        <button data-stage="Compose"><span>Compose</span></button>
+        <button data-stage="Review"><span>Review</span></button>
+      </nav>
+      <footer><span id="role"></span><br><span id="revision"></span></footer>
+    </aside>
+    <main id="surface" tabindex="-1">
+      <div class="heading">
+        <div><div class="eyebrow" id="step"></div><h1 id="pageTitle"></h1></div>
+        <button id="toggleInspector" type="button">Hide inspector</button>
+      </div>
+      <p id="notice" role="status" hidden></p>
+      <section id="conflicts" class="conflicts" aria-label="Conflicting edits" hidden></section>
+      <div class="layout" id="editorLayout">
+        <section class="panel chart-panel" aria-labelledby="chartHeading">
+          <div class="panel-head"><div><div class="eyebrow">Experiment results</div><h2 id="chartHeading"></h2></div><div class="pill" id="metricPill"></div></div>
+          <canvas id="chart" width="760" height="315" aria-hidden="true"></canvas>
+          <div class="table-scroll">
+            <table><caption class="sr">Chart values by model</caption><thead><tr><th scope="col">Model</th><th scope="col" id="metricColumn"></th><th scope="col">vs. baseline</th></tr></thead><tbody id="results"></tbody></table>
+          </div>
+        </section>
+        <aside class="panel inspector" id="inspector" aria-label="Inspector">
+          <div class="eyebrow" id="inspectorLabel">Inspector</div>
+          <section data-panel="Data">
+            <h2>Source data</h2>
+            <p>The initial benchmark values are illustrative. Import your own experiment results to replace them.</p>
+            <button id="template">Download JSON template</button>
+            <label for="import">Replace dataset</label>
+            <input id="import" type="file" accept=".json,application/json">
+          </section>
+          <section data-panel="Compose">
+            <h2>Chart settings</h2>
+            <label for="title">Chart title</label><input id="title" maxlength="120">
+            <label for="metric">Metric</label><select id="metric"><option value="map50">mAP@50</option><option value="map5095">mAP@50–95</option><option value="precision">Precision</option><option value="recall">Recall</option></select>
+            <label for="baseline">Baseline model</label><select id="baseline"></select>
+            <label for="selected">Highlighted model</label><select id="selected"></select>
+            <div class="calculation"><span>Change vs. baseline</span><strong id="delta"></strong></div>
+          </section>
+          <section data-panel="Review">
+            <h2>Review draft</h2>
+            <label for="notes">Research notes</label><textarea id="notes" rows="6" maxlength="4000"></textarea>
+            <button id="export">Download draft JSON</button>
+          </section>
+          <button class="primary wide" id="next">Continue <span aria-hidden="true">→</span></button>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <dialog id="links">
+    <form method="dialog"><button class="close" aria-label="Close device links">×</button></form>
+    <div class="eyebrow">Workspace access</div><h2>Continue on another device</h2>
+    <p>Open the editor link in a second browser or device. Anyone with that link can edit.</p>
+    <label for="editUrl">Editor link</label>
+    <div class="link-row"><input id="editUrl" readonly><button data-copy="editUrl">Copy</button></div>
+    <div id="viewRow"><label for="viewUrl">Read-only link</label>
+    <div class="link-row"><input id="viewUrl" readonly><button data-copy="viewUrl">Copy</button></div></div>
+    <p id="copyMessage" role="status"></p>
+  </dialog>
+</body>
+</html>
